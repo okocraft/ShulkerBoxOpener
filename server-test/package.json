@@ -1,0 +1,11 @@
+{
+  "name": "shulkerboxopener-server-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node bot.mjs"
+  },
+  "dependencies": {
+    "mineflayer": "4.37.1"
+  }
+}

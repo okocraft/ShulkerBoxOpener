@@ -1,0 +1,9 @@
+name: ShulkerBoxOpenerServerProbe
+version: '1.0.0'
+main: net.okocraft.shulkerboxopener.servertest.ProbePlugin
+api-version: '1.21'
+folia-supported: true
+depend: [ShulkerBoxOpener]
+commands:
+  sbotest:
+    description: Resets and inspects the isolated test player's inventory
