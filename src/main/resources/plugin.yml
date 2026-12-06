@@ -1,7 +1,7 @@
 name: ShulkerBoxOpener
 version: '${projectVersion}'
 main: net.okocraft.shulkerboxopener.Main
-api-version: '${mcVersion}'
+api-version: '${minecraftVersion}'
 folia-supported: true
 permissions:
   shulkerboxopener.use:

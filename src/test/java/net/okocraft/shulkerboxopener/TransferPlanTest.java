@@ -61,18 +61,18 @@ class TransferPlanTest {
 
     @Test
     void onlyPlainLeftAndRightActionsAreHandled() {
-        assertTrue(Main.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_ALL));
-        assertTrue(Main.isSupportedClick(ClickType.RIGHT, InventoryAction.PLACE_ONE));
-        assertFalse(Main.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_HALF));
-        assertFalse(Main.isSupportedClick(ClickType.RIGHT, InventoryAction.PLACE_ALL));
-        assertFalse(Main.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_SOME));
-        assertFalse(Main.isSupportedClick(ClickType.LEFT, InventoryAction.SWAP_WITH_CURSOR));
-        assertFalse(Main.isSupportedClick(ClickType.SHIFT_LEFT, InventoryAction.MOVE_TO_OTHER_INVENTORY));
-        assertFalse(Main.isSupportedClick(ClickType.NUMBER_KEY, InventoryAction.HOTBAR_SWAP));
-        assertFalse(Main.isSupportedClick(ClickType.SWAP_OFFHAND, InventoryAction.HOTBAR_SWAP));
-        assertFalse(Main.isSupportedClick(ClickType.DOUBLE_CLICK, InventoryAction.COLLECT_TO_CURSOR));
-        assertFalse(Main.isSupportedClick(ClickType.DROP, InventoryAction.DROP_ALL_SLOT));
-        assertFalse(Main.isSupportedClick(ClickType.CREATIVE, InventoryAction.CLONE_STACK));
-        assertFalse(Main.isSupportedClick(ClickType.LEFT, InventoryAction.UNKNOWN));
+        assertTrue(TransferPlan.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_ALL));
+        assertTrue(TransferPlan.isSupportedClick(ClickType.RIGHT, InventoryAction.PLACE_ONE));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_HALF));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.RIGHT, InventoryAction.PLACE_ALL));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.LEFT, InventoryAction.PICKUP_SOME));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.LEFT, InventoryAction.SWAP_WITH_CURSOR));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.SHIFT_LEFT, InventoryAction.MOVE_TO_OTHER_INVENTORY));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.NUMBER_KEY, InventoryAction.HOTBAR_SWAP));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.SWAP_OFFHAND, InventoryAction.HOTBAR_SWAP));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.DOUBLE_CLICK, InventoryAction.COLLECT_TO_CURSOR));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.DROP, InventoryAction.DROP_ALL_SLOT));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.CREATIVE, InventoryAction.CLONE_STACK));
+        assertFalse(TransferPlan.isSupportedClick(ClickType.LEFT, InventoryAction.UNKNOWN));
     }
 }

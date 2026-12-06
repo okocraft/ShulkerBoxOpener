@@ -1,16 +1,5 @@
 package net.okocraft.shulkerboxopener;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -41,6 +30,17 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class Main extends JavaPlugin implements Listener {
 
@@ -265,7 +265,7 @@ public class Main extends JavaPlugin implements Listener {
             return;
         }
         if (rawSlot == InventoryView.OUTSIDE || rawSlot < 0
-                || !isSupportedClick(event.getClick(), event.getAction())) {
+                || !TransferPlan.isSupportedClick(event.getClick(), event.getAction())) {
             return;
         }
 
@@ -278,17 +278,6 @@ public class Main extends JavaPlugin implements Listener {
                 transferBottom(event.getView(), player, session, slot, event.getClick());
             }
         }
-    }
-
-    static boolean isSupportedClick(ClickType click, InventoryAction action) {
-        return switch (click) {
-            case LEFT -> action == InventoryAction.PICKUP_ALL
-                    || action == InventoryAction.PLACE_ALL
-                    || action == InventoryAction.PLACE_SOME;
-            case RIGHT -> action == InventoryAction.PICKUP_HALF
-                    || action == InventoryAction.PLACE_ONE;
-            default -> false;
-        };
     }
 
     private static boolean isNativeDrop(InventoryClickEvent event, Session session) {

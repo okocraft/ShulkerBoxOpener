@@ -26,7 +26,7 @@ try {
 
     Push-Location "$aliasDrive\"
     try {
-        & .\gradlew.bat build reobfJar serverTestProbeJar --console=plain
+        & .\gradlew.bat build serverTestProbeJar --console=plain
         if ($LASTEXITCODE -ne 0) { throw 'Gradle build or unit tests failed.' }
     } finally {
         Pop-Location
