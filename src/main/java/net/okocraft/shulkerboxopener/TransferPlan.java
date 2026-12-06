@@ -1,6 +1,7 @@
 package net.okocraft.shulkerboxopener;
 
 import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryAction;
 
 /** The quantity changes for one cursor-to-slot transfer. Swaps are unsupported. */
 record TransferPlan(int slotAmount, int cursorAmount, Direction direction) {
@@ -8,6 +9,17 @@ record TransferPlan(int slotAmount, int cursorAmount, Direction direction) {
     enum Direction {
         WITHDRAW,
         DEPOSIT
+    }
+
+    static boolean isSupportedClick(ClickType click, InventoryAction action) {
+        return switch (click) {
+            case LEFT -> action == InventoryAction.PICKUP_ALL
+                    || action == InventoryAction.PLACE_ALL
+                    || action == InventoryAction.PLACE_SOME;
+            case RIGHT -> action == InventoryAction.PICKUP_HALF
+                    || action == InventoryAction.PLACE_ONE;
+            default -> false;
+        };
     }
 
     static TransferPlan create(int slotAmount, int cursorAmount, boolean similar,

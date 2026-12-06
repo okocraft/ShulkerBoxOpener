@@ -265,7 +265,7 @@ public class Main extends JavaPlugin implements Listener {
             return;
         }
         if (rawSlot == InventoryView.OUTSIDE || rawSlot < 0
-                || !isSupportedClick(event.getClick(), event.getAction())) {
+                || !TransferPlan.isSupportedClick(event.getClick(), event.getAction())) {
             return;
         }
 
@@ -278,17 +278,6 @@ public class Main extends JavaPlugin implements Listener {
                 transferBottom(event.getView(), player, session, slot, event.getClick());
             }
         }
-    }
-
-    static boolean isSupportedClick(ClickType click, InventoryAction action) {
-        return switch (click) {
-            case LEFT -> action == InventoryAction.PICKUP_ALL
-                    || action == InventoryAction.PLACE_ALL
-                    || action == InventoryAction.PLACE_SOME;
-            case RIGHT -> action == InventoryAction.PICKUP_HALF
-                    || action == InventoryAction.PLACE_ONE;
-            default -> false;
-        };
     }
 
     private static boolean isNativeDrop(InventoryClickEvent event, Session session) {
